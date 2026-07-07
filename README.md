@@ -1,0 +1,1 @@
+# thinking-lab-6-foreshadowing
