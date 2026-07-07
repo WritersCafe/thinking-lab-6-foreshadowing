@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WritersCafe208 Thinking Lab | Experiment #6: Foreshadowing + Suspense</title>
+<style>
+:root{
+  --mocha:#3B2A28;
+  --espresso:#241816;
+  --cream:#FFF7EA;
+  --paper:#FFF1D7;
+  --teal:#27B4B2;
+  --teal-deep:#087d7b;
+  --gold:#F6C453;
+  --rose:#7C4A60;
+  --pink:#F48FB1;
+  --mint:#9CCFCA;
+  --success:#5F8E2F;
+  --error:#A3423C;
+  --ink:#2d2320;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial, Helvetica, sans-serif;color:var(--ink)}
+body{
+  background:
+    linear-gradient(180deg,rgba(255,247,234,.86),rgba(255,241,215,.94)),
+    url('assets/time-shifts-background.png') center/cover fixed no-repeat;
+}
+button{font-family:inherit;cursor:pointer}
+.app{max-width:1180px;margin:0 auto;padding:18px 18px 24px}
+.topbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.brand{background:rgba(255,247,234,.9);border:3px solid var(--teal);border-radius:22px;padding:12px 18px;box-shadow:0 8px 20px rgba(59,42,40,.18)}
+.brand .tag{font-weight:900;color:var(--teal);letter-spacing:.5px;font-size:18px}.brand .hash{font-weight:800;color:var(--rose);font-size:14px;margin-top:2px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.toolbtn,.timer{border:3px solid var(--gold);background:rgba(59,42,40,.94);color:#fff;border-radius:18px;padding:12px 16px;font-weight:800;box-shadow:0 6px 14px rgba(59,42,40,.25)}
+.toolbtn:hover{transform:translateY(-1px);background:var(--rose)}.timer{min-width:108px;text-align:center;color:var(--gold);font-size:24px}.timer small{display:block;color:white;font-size:11px;letter-spacing:1px}
+.hero{position:relative;text-align:center;background:linear-gradient(180deg,rgba(255,247,234,.94),rgba(255,241,215,.9));border:4px solid var(--mocha);border-radius:28px;padding:14px 18px 14px;box-shadow:0 12px 28px rgba(59,42,40,.22);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 10%,rgba(246,196,83,.32),transparent 28%),radial-gradient(circle at 85% 25%,rgba(244,143,177,.24),transparent 30%);pointer-events:none}.hero>*{position:relative}.hero h1{margin:2px 0 0;color:var(--mocha);font-size:clamp(28px,4vw,44px);letter-spacing:.5px;line-height:1.05;font-weight:1000;text-shadow:2px 2px 0 rgba(246,196,83,.65)}.hero h2{margin:4px 0 0;color:var(--rose);font-size:clamp(16px,2vw,24px)}.directions{margin:10px auto 0;display:inline-flex;gap:10px;align-items:center;background:rgba(39,180,178,.15);border:3px solid var(--teal);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:800}.directions b{color:var(--rose)}
+.hypothesisBox{margin:10px auto 0;max-width:920px;background:rgba(255,255,255,.82);border:3px solid var(--gold);border-radius:22px;padding:10px 14px;box-shadow:0 8px 18px rgba(59,42,40,.12)}
+.hypothesisBox .hypothesisTitle{font-weight:1000;color:var(--mocha);font-size:17px;margin-bottom:6px}
+.hypothesisOptions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.hypothesisOptions span{background:rgba(39,180,178,.14);border:2px solid var(--teal);border-radius:999px;padding:6px 10px;font-weight:900;color:var(--mocha);font-size:14px}
+
+.grid{display:grid;grid-template-columns:220px 1fr;gap:18px;margin-top:18px}.sidebar{background:rgba(59,42,40,.92);color:white;border:4px solid var(--gold);border-radius:24px;padding:18px;box-shadow:0 10px 24px rgba(59,42,40,.24);height:max-content}.sidebar h3{margin:0 0 12px;color:var(--gold);font-size:21px}.sideitem{display:flex;gap:9px;align-items:center;margin:14px 0;font-weight:800}.sideitem span:first-child{font-size:24px}.s1{color:var(--gold)}.s2{color:var(--pink)}.s3{color:var(--teal)}.s4{color:#ffd27b}
+.main{min-width:0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.flip{perspective:1000px;min-height:220px}.flipInner{position:relative;width:100%;height:100%;min-height:220px;transition:transform .55s;transform-style:preserve-3d}.flip.flipped .flipInner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;border:3px solid rgba(255,255,255,.6);box-shadow:0 8px 20px rgba(59,42,40,.22);padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}.front{color:white}.back{transform:rotateY(180deg);background:rgba(255,247,234,.98);color:var(--mocha);border-color:var(--gold)}.front.suspense{background:linear-gradient(150deg,var(--mocha),var(--rose))}.front.character{background:linear-gradient(150deg,var(--rose),#a65477)}.front.theme{background:linear-gradient(150deg,var(--teal-deep),var(--teal))}.front.pacing{background:linear-gradient(150deg,#805009,var(--gold));color:#fff}.icon{font-size:44px}.face h3{margin:6px 0;font-size:20px}.face p{margin:0;font-size:15px;line-height:1.28}.flipBtn{border:0;border-radius:14px;background:var(--gold);color:var(--mocha);font-weight:1000;padding:9px 10px;margin-top:10px}.back .kid{font-size:16px;line-height:1.3;font-weight:800}.back .explore{background:var(--teal);color:white}.back .close{background:var(--rose);color:white}
+.panel{display:none;margin-top:18px;background:rgba(255,247,234,.96);border:4px solid var(--mocha);border-radius:26px;padding:18px;box-shadow:0 12px 26px rgba(59,42,40,.22)}.panel.open{display:block}.startPrompt{margin-top:18px;background:rgba(255,247,234,.96);border:4px dashed var(--teal);border-radius:24px;padding:18px;text-align:center;font-size:20px;font-weight:900;color:var(--mocha);box-shadow:0 10px 24px rgba(59,42,40,.18)}.startPrompt b{color:var(--rose)}.panelHeader{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.label{display:inline-block;background:var(--rose);color:white;border-radius:12px;padding:8px 13px;font-weight:1000}.labTitle{font-size:22px;font-weight:1000;color:var(--mocha)}.exampleLayout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.tabs{display:flex;gap:8px;margin-bottom:10px}.tab{border:2px solid var(--mocha);background:white;color:var(--mocha);border-radius:12px;padding:9px 12px;font-weight:900}.tab.active{background:var(--teal);color:white;border-color:var(--teal)}.textBox{background:white;border:3px solid var(--gold);border-radius:18px;padding:16px;min-height:192px;font-size:18px;line-height:1.55;box-shadow:inset 0 0 0 999px rgba(255,247,234,.45)}.timeCue{display:inline-block;background:rgba(246,196,83,.45);border-bottom:3px solid var(--rose);font-weight:900;padding:0 4px;border-radius:5px}.whyBox{background:rgba(39,180,178,.13);border-left:8px solid var(--teal);border-radius:16px;padding:14px;margin-top:12px;font-size:17px}.quizTitle{font-weight:1000;color:var(--rose);font-size:20px;margin-bottom:8px}.questionBox{background:rgba(246,196,83,.28);border:3px solid var(--gold);border-radius:16px;padding:12px 14px;margin:8px 0 12px;font-size:18px;line-height:1.3;font-weight:1000;color:var(--mocha)}.choices{display:grid;gap:10px}.choice{width:100%;text-align:left;border:3px solid rgba(124,74,96,.45);background:#fffaf0;border-radius:16px;padding:12px 14px;font-size:17px;font-weight:800;color:var(--mocha)}.choice:hover{border-color:var(--teal);background:#f0fffd}.choice.selected.correct{border-color:var(--success);background:#eef8e9}.choice.selected.wrong{border-color:var(--error);background:#fff0ee}.feedback{display:none;margin-top:13px;border-radius:18px;padding:14px 16px;font-size:17px;line-height:1.35}.feedback.show{display:block}.feedback.good{border:3px solid var(--success);background:#f0fae9}.feedback.try{border:3px solid var(--error);background:#fff2ef}.navBtns{display:flex;justify-content:space-between;gap:12px;margin-top:14px}.navBtns button,.finish{border:none;background:var(--teal);color:white;border-radius:15px;padding:12px 18px;font-weight:1000;font-size:16px}.navBtns .prev{background:var(--mocha)}.finish{background:var(--rose)}.progress{margin-top:14px;background:rgba(255,247,234,.9);border:3px solid var(--gold);border-radius:20px;padding:12px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:white;border:3px solid var(--mocha);font-weight:1000}.dot.done{background:var(--teal);color:white;border-color:var(--teal)}.dot.current{background:var(--gold);color:var(--mocha);border-color:var(--rose)}
+.footer{margin-top:18px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}.audioHint{background:rgba(59,42,40,.92);color:white;border:3px solid var(--teal);border-radius:18px;padding:12px 16px;font-weight:800}.audioBtn{background:var(--gold);color:var(--mocha);border:0;border-radius:14px;padding:10px 14px;font-weight:1000}
+.modal{display:none;position:fixed;inset:0;background:rgba(59,42,40,.55);align-items:center;justify-content:center;padding:20px;z-index:10}.modal.show{display:flex}.modalCard{background:var(--cream);border:5px solid var(--teal);border-radius:28px;max-width:620px;padding:24px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.3)}.modalCard h2{color:var(--rose);font-size:34px;margin:0 0 10px}.modalCard p{font-size:19px;line-height:1.4}.modalCard button{background:var(--mocha);color:white;border:0;border-radius:16px;padding:12px 18px;font-weight:1000}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.sidebar{display:none}.cards{grid-template-columns:repeat(2,1fr)}.exampleLayout{grid-template-columns:1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.tools{width:100%}.toolbtn,.timer{flex:1}.panel{padding:13px}.textBox{font-size:16px}.choice{font-size:15px}.directions{border-radius:18px;font-size:15px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><div class="tag">☕ WritersCafe208 Thinking Lab</div><div class="hash">#WritersCafe208 • Every story has clues.</div></div>
+    <div class="tools">
+      <button class="toolbtn" id="langBtn" onclick="toggleLang()">🌐 English / Español</button>
+      <button class="toolbtn" id="readBtn" onclick="readSelection()">🔊 Read Selected Text</button>
+      <button class="toolbtn" id="stopAudioBtn" onclick="stopAudio()">⏹ Stop Audio</button>
+      <button class="toolbtn" id="pauseBtn" onclick="toggleTimerPause()">Pause</button>
+      <div class="timer"><span id="timer">3:00</span><small>TIMER</small></div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h2 id="labNum">THINKING LAB</h2>
+    <h1 id="mainTitle">EXPERIMENT #6: FORESHADOWING + SUSPENSE</h1>
+    <h2 id="tagline">Scientists test ideas. Readers test authors’ decisions.</h2>
+    <div class="hypothesisBox">
+      <div class="hypothesisTitle" id="hypothesisTitle">Hypothesis: If an author plants clues, readers can discover why those clues matter by asking the right questions.</div>
+      <div class="hypothesisOptions">
+        <span id="hyp1">What future event is suggested?</span>
+        <span id="hyp2">What words shape the setting or mood?</span>
+        <span id="hyp3">Why did the author place the clue here?</span>
+        <span id="hyp4">How does the clue move the story forward?</span>
+      </div>
+    </div>
+    <div class="directions" id="directions">⏳ Click a card to <b>flip the hypothesis</b>. The timer starts when you flip. Then click <b>Open example</b>.</div>
+  </section>
+
+  <div class="grid">
+    <aside class="sidebar">
+      <h3 id="sideTitle">Why Authors Shift Time:</h3>
+      <div class="sideitem s1"><span>🔎</span><span id="side1">Create Suspense</span></div>
+      <div class="sideitem s2"><span>❤️</span><span id="side2">Develop Characters</span></div>
+      <div class="sideitem s3"><span>💡</span><span id="side3">Explore Themes</span></div>
+      <div class="sideitem s4"><span>⏱️</span><span id="side4">Control Pacing</span></div>
+    </aside>
+
+    <main class="main">
+      <div class="cards" id="cards"></div>
+
+      <div class="startPrompt" id="startPrompt">☕ Flip a card first. Then click <b>Open example</b> to begin the experiment.</div>
+
+      <section class="panel" id="activityPanel" aria-live="polite">
+        <div class="panelHeader">
+          <div><span class="label" id="exampleLabel">EXAMPLE</span> <span class="labTitle" id="exampleTitle"></span></div>
+          <button class="finish" onclick="finishLab()" id="finishTop">Finish Lab ✓</button>
+        </div>
+
+        <div class="exampleLayout">
+          <div>
+            <div class="tabs">
+              <button class="tab active" id="originalTab" onclick="showVersion('original')">Original</button>
+              <button class="tab" id="shiftTab" onclick="showVersion('shift')">With Time Shift</button>
+            </div>
+            <div class="textBox" id="storyText"></div>
+            <div class="whyBox" id="whyBox"></div>
+          </div>
+
+          <div>
+            <div class="quizTitle" id="tryTitle">TRY IT!</div>
+            <p id="tryInstruction" style="font-weight:800;margin-top:0;">Choose the best answer based on the foreshadowing clue and the author’s word choice.</p>
+            <div class="questionBox" id="tryQuestion"></div>
+            <div class="choices" id="choices"></div>
+            <div class="feedback" id="feedback"></div>
+          </div>
+        </div>
+
+        <div class="navBtns">
+          <button class="prev" onclick="prevExample()" id="prevBtn">‹ Previous</button>
+          <button onclick="nextExample()" id="nextBtn">Next Example ›</button>
+        </div>
+      </section>
+
+      <div class="progress" id="progress"></div>
+    </main>
+  </div>
+
+  <div class="footer">
+    <div class="audioHint" id="audioHint">Audio works only for text you highlight/select.</div>
+    <button class="audioBtn" onclick="resetLab()" id="resetBtn">Reset Lab</button>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="modalCard"><h2 id="modalTitle">Lab Complete!</h2><p id="modalText">You explored four reasons authors interrupt the timeline. Now you are ready to investigate how time shifts, foreshadowing, and suspense move the plot forward.</p><button onclick="closeModal()" id="modalBtn">Close</button></div></div>
+
+<script>
+let lang='en';
+let current=0;
+let version='original';
+let timer=180;
+let timerRun=null;
+let timerStarted=false;
+const completed=new Set();
+
+const data={
+ en:{
+  ui:{labNum:'THINKING LAB',mainTitle:'EXPERIMENT #6: FORESHADOWING + SUSPENSE',tagline:'Scientists test ideas. Readers test authors’ decisions.',hypothesisTitle:'Hypothesis: If an author plants clues, readers can discover why those clues matter by asking the right questions.',hyp1:'What future event is suggested?',hyp2:'What words shape the setting or mood?',hyp3:'Why did the author place the clue here?',hyp4:'How does the clue move the story forward?',directions:'⏳ Click a card to <b>flip the investigation question</b>. The 3:00 timer starts when you flip. Then click <b>Open example</b>.',sideTitle:'District Questions We Test:',side1:'Events or outcomes suggested',side2:'Hints about setting or atmosphere',side3:'Why the clue appears here',side4:'How suspense advances plot/theme',exampleLabel:'EXAMPLE',tryTitle:'TRY IT!',tryInstruction:'Choose the best answer based on the foreshadowing clue and the author’s word choice.',originalTab:'Original',shiftTab:'With Foreshadowing',finishTop:'Finish Lab ✓',prevBtn:'‹ Previous',nextBtn:'Next Example ›',audioHint:'Audio works only for text you highlight/select.',resetBtn:'Reset Lab',modalTitle:'Lab Complete!',modalText:'You tested four district-aligned questions about foreshadowing and suspense. Now you are ready to look for clues in the real text and explain how the author’s word choice helps readers predict what may happen next.',modalBtn:'Close',pauseBtn:'Pause',resumeBtn:'Resume',readBtn:'🔊 Read Selected Text',stopAudioBtn:'⏹ Stop Audio',clickToFlip:'Click to flip',whatItMeans:'Question tested',openExample:'Open example',flipBack:'Flip back'},
+  cards:[
+   {key:'outcome',icon:'🔮',title:'Experiment 1',front:'Question: What specific events or outcomes are being suggested?',kid:'Kid-friendly: Good readers ask, “What do these clues make me think might happen later?”',color:'suspense'},
+   {key:'atmosphere',icon:'🌫️',title:'Experiment 2',front:'Question: Are there any hints about the setting or atmosphere?',kid:'Kid-friendly: Sometimes the place itself gives clues. Pay attention to words that make the scene feel unsafe, mysterious, tense, or calm.',color:'character'},
+   {key:'whyhere',icon:'📍',title:'Experiment 3',front:'Question: Why did the author use suspense or foreshadowing at this point?',kid:'Kid-friendly: Authors do not place clues by accident. Ask why this clue appears right here, before something happens.',color:'theme'},
+   {key:'advance',icon:'🧭',title:'Experiment 4',front:'Question: How does the suspense or foreshadowing help advance the plot or theme?',kid:'Kid-friendly: A clue can raise tension, prepare us for an important event, or point to a bigger message in the story.',color:'pacing'}
+  ],
+  examples:[
+   {title:'What Event Is Being Suggested?',tryQuestion:'Which future event is MOST strongly suggested by the author’s clue?',why:'Hint: Look for the clue that suggests a future problem. What outcome might happen later?',original:'Captain Rhea sealed the greenhouse dome before sunrise. The seedlings stood in neat silver trays, and the oxygen monitors blinked steadily.',shift:'Captain Rhea sealed the greenhouse dome before sunrise. The seedlings stood in neat silver trays, but one oxygen monitor blinked red twice before returning to green.',choices:['The plants may win a science contest.','The oxygen system may fail later.','Captain Rhea will forget the sunrise.','The seedlings are already fully grown.'],correct:1,good:'Yes. The red blinking monitor hints that the oxygen system may become a problem later.',bad:'Not quite. Focus on the detail that suggests a future event or outcome.'},
+   {title:'Setting and Atmosphere',tryQuestion:'Which words BEST create a feeling that something may be wrong with the setting?',why:'Hint: Look closely at the author’s words. Which words make the setting feel tense or unsafe?',original:'Malik entered the observation deck. The windows faced the moons, and the floor lights showed the path to the control room.',shift:'Malik entered the observation deck. The windows faced the moons, but a thin crack crawled across the glass, and the floor lights flickered toward the control room.',choices:['windows faced the moons','thin crack crawled across the glass','path to the control room','Malik entered the observation deck'],correct:1,good:'Exactly. “Thin crack crawled” makes the setting feel unsafe and suggests a future danger.',bad:'Not quite. Choose the words that create tension in the setting or atmosphere.'},
+   {title:'Why Use the Clue Here?',tryQuestion:'Why did the author MOST LIKELY place this clue before the character makes an important choice?',why:'Hint: Ask why the author placed this clue before the character makes an important choice.',original:'Sana stepped into the launch bay and reached for the pilot badge. She had trained for this moment all year.',shift:'Sana stepped into the launch bay and reached for the pilot badge. The badge felt warm in her palm, almost pulsing, though no power cell was attached.',choices:['To tell readers the badge is normal and unimportant.','To slow the story with a random object description.','To make readers question the badge before Sana accepts the mission.','To explain exactly how badges are manufactured.'],correct:2,good:'Correct. The clue appears right before Sana accepts the mission, so readers become suspicious about the badge.',bad:'Not quite. Ask: why did the author place this clue right before the character’s choice?'},
+   {title:'How the Clue Moves the Story Forward',tryQuestion:'How does this clue help move the plot forward?',why:'Hint: Think about how the clue prepares readers for conflict, prediction, or a bigger idea.',original:'The class crossed the museum bridge. Their guide smiled and told them the ancient robot exhibit was safe.',shift:'The class crossed the museum bridge. Their guide smiled and told them the ancient robot exhibit was safe, but every robot head turned slightly as the students passed.',choices:['It prepares readers for possible conflict with the robots.','It proves the guide knows everything.','It shows the students are bored at the museum.','It tells readers the bridge is old.'],correct:0,good:'Yes. The turning robot heads create suspense and prepare readers for a possible conflict.',bad:'Not quite. Choose the answer that shows how the clue pushes the story toward what may happen next.'}
+  ]
+ },
+ es:{
+  ui:{labNum:'LABORATORIO DE PENSAMIENTO',mainTitle:'EXPERIMENTO #6: PRESAGIO + SUSPENSO',tagline:'Los científicos prueban ideas. Los lectores prueban las decisiones de los autores.',hypothesisTitle:'Hipótesis: Si un autor planta pistas, los lectores pueden descubrir por qué esas pistas importan haciendo las preguntas correctas.',hyp1:'¿Qué evento futuro se sugiere?',hyp2:'¿Qué palabras crean ambiente?',hyp3:'¿Por qué aparece la pista aquí?',hyp4:'¿Cómo mueve la historia?',directions:'⏳ Haz clic en una tarjeta para <b>voltear la pregunta de investigación</b>. El temporizador de 3:00 empieza al voltear. Luego haz clic en <b>Abrir ejemplo</b>.',sideTitle:'Preguntas del distrito que probamos:',side1:'Eventos o resultados sugeridos',side2:'Pistas sobre ambiente',side3:'Por qué la pista aparece aquí',side4:'Cómo avanza trama/tema',exampleLabel:'EJEMPLO',tryTitle:'¡INTÉNTALO!',tryInstruction:'Escoge la mejor respuesta según la pista de presagio y la selección de palabras del autor.',originalTab:'Original',shiftTab:'Con presagio',finishTop:'Terminar laboratorio ✓',prevBtn:'‹ Anterior',nextBtn:'Siguiente ejemplo ›',audioHint:'El audio funciona solo con texto que selecciones.',resetBtn:'Reiniciar',modalTitle:'¡Laboratorio completo!',modalText:'Probaste cuatro preguntas alineadas al distrito sobre presagio y suspenso. Ahora estás listo para buscar pistas en el texto real y explicar cómo la selección de palabras ayuda a predecir lo que puede pasar después.',modalBtn:'Cerrar',pauseBtn:'Pausar',resumeBtn:'Continuar',readBtn:'🔊 Leer texto seleccionado',stopAudioBtn:'⏹ Detener audio',clickToFlip:'Haz clic para voltear',whatItMeans:'Pregunta probada',openExample:'Abrir ejemplo',flipBack:'Voltear atrás'},
+  cards:[
+   {key:'outcome',icon:'🔮',title:'Experimento 1',front:'Pregunta: ¿Qué eventos o resultados específicos se sugieren?',kid:'Para estudiantes: Los buenos lectores preguntan, “¿Qué me hacen pensar estas pistas que podría pasar después?”',color:'suspense'},
+   {key:'atmosphere',icon:'🌫️',title:'Experimento 2',front:'Pregunta: ¿Hay pistas sobre el escenario o el ambiente?',kid:'Para estudiantes: A veces el lugar da pistas. Fíjate en palabras que hacen que la escena se sienta insegura, misteriosa, tensa o tranquila.',color:'character'},
+   {key:'whyhere',icon:'📍',title:'Experimento 3',front:'Pregunta: ¿Por qué el autor usó suspenso o presagio en este punto?',kid:'Para estudiantes: Los autores no ponen pistas por accidente. Pregunta por qué esta pista aparece justo aquí, antes de que algo pase.',color:'theme'},
+   {key:'advance',icon:'🧭',title:'Experimento 4',front:'Pregunta: ¿Cómo ayuda el suspenso o presagio a avanzar la trama o el tema?',kid:'Para estudiantes: Una pista puede subir la tensión, prepararnos para un evento importante o señalar un mensaje grande de la historia.',color:'pacing'}
+  ],
+  examples:[
+   {title:'¿Qué evento se sugiere?',tryQuestion:'¿Qué evento futuro se sugiere MÁS claramente con la pista del autor?',why:'Pista: Busca el detalle que sugiere un problema futuro. ¿Qué resultado podría pasar después?',original:'La capitana Rhea selló el domo del invernadero antes del amanecer. Las plantas estaban en bandejas plateadas y los monitores de oxígeno parpadeaban de forma constante.',shift:'La capitana Rhea selló el domo del invernadero antes del amanecer. Las plantas estaban en bandejas plateadas, pero un monitor de oxígeno parpadeó en rojo dos veces antes de volver al verde.',choices:['Las plantas podrían ganar un concurso de ciencias.','El sistema de oxígeno podría fallar después.','La capitana Rhea olvidará el amanecer.','Las plantas ya crecieron por completo.'],correct:1,good:'Sí. El monitor rojo sugiere que el sistema de oxígeno puede convertirse en un problema después.',bad:'No exactamente. Enfócate en el detalle que sugiere un evento o resultado futuro.'},
+   {title:'Escenario y ambiente',tryQuestion:'¿Qué palabras crean MEJOR la sensación de que algo anda mal en el ambiente?',why:'Pista: Mira de cerca las palabras del autor. ¿Qué palabras hacen que el escenario se sienta tenso o inseguro?',original:'Malik entró a la plataforma de observación. Las ventanas miraban hacia las lunas, y las luces del piso mostraban el camino a la sala de control.',shift:'Malik entró a la plataforma de observación. Las ventanas miraban hacia las lunas, pero una grieta delgada avanzaba por el vidrio, y las luces del piso parpadeaban hacia la sala de control.',choices:['las ventanas miraban hacia las lunas','una grieta delgada avanzaba por el vidrio','el camino a la sala de control','Malik entró a la plataforma de observación'],correct:1,good:'Exacto. “Una grieta delgada avanzaba” hace que el lugar se sienta inseguro y sugiere peligro.',bad:'No exactamente. Escoge las palabras que crean tensión en el escenario o ambiente.'},
+   {title:'¿Por qué usar la pista aquí?',tryQuestion:'¿Por qué el autor puso esta pista justo antes de que el personaje tome una decisión importante?',why:'Pista: Pregunta por qué el autor puso esta pista antes de una decisión importante.',original:'Sana entró al área de lanzamiento y alcanzó la insignia de piloto. Había entrenado para este momento todo el año.',shift:'Sana entró al área de lanzamiento y alcanzó la insignia de piloto. La insignia se sintió tibia en su mano, casi latiendo, aunque no tenía batería conectada.',choices:['Para decir que la insignia es normal y no importa.','Para hacer la historia más lenta con un objeto al azar.','Para hacer que los lectores cuestionen la insignia antes de que Sana acepte la misión.','Para explicar exactamente cómo se fabrican las insignias.'],correct:2,good:'Correcto. La pista aparece justo antes de que Sana acepte la misión, así que los lectores sospechan de la insignia.',bad:'No exactamente. Pregunta: ¿por qué el autor puso esta pista justo antes de la decisión del personaje?'},
+   {title:'Cómo la pista mueve la historia',tryQuestion:'¿Cómo ayuda esta pista a mover la trama?',why:'Pista: Piensa en cómo la pista prepara al lector para conflicto, predicción o una idea grande.',original:'La clase cruzó el puente del museo. Su guía sonrió y dijo que la exhibición de robots antiguos era segura.',shift:'La clase cruzó el puente del museo. Su guía sonrió y dijo que la exhibición de robots antiguos era segura, pero cada cabeza de robot giró un poco cuando los estudiantes pasaron.',choices:['Prepara a los lectores para un posible conflicto con los robots.','Prueba que la guía lo sabe todo.','Muestra que los estudiantes están aburridos en el museo.','Les dice a los lectores que el puente es viejo.'],correct:0,good:'Sí. Las cabezas de los robots crean suspenso y preparan a los lectores para un posible conflicto.',bad:'No exactamente. Escoge la respuesta que muestra cómo la pista empuja la historia hacia lo que puede pasar después.'}
+  ]
+ }
+};
+
+function t(){return data[lang]}
+function renderCards(){
+ const wrap=document.getElementById('cards'); wrap.innerHTML='';
+ t().cards.forEach((c,i)=>{
+  const div=document.createElement('div'); div.className='flip'; div.innerHTML=`<div class="flipInner"><div class="face front ${c.color}"><div class="icon">${c.icon}</div><h3>${c.title}</h3><p>${c.front}</p><button class="flipBtn" onclick="flipCard(event,${i})">${t().ui.clickToFlip}</button></div><div class="face back"><h3>${c.icon} ${t().ui.whatItMeans}</h3><p class="kid">${c.kid}</p><button class="flipBtn explore" onclick="selectExample(event,${i})">${t().ui.openExample}</button><button class="flipBtn close" onclick="flipCard(event,${i})">${t().ui.flipBack}</button></div></div>`;
+  wrap.appendChild(div);
+ });
+}
+function renderUI(){
+ const ui=t().ui; Object.keys(ui).forEach(k=>{const el=document.getElementById(k); if(el) el.innerHTML=ui[k];});
+ renderCards(); renderExample(); renderProgress(); setPauseButton(timerRun ? 'pause' : (timerStarted && timer>0 ? 'resume' : 'pause'));
+}
+function renderExample(){
+ const ex=t().examples[current]; document.getElementById('exampleTitle').textContent=ex.title; document.getElementById('tryTitle').textContent=t().ui.tryTitle; document.getElementById('tryInstruction').textContent=t().ui.tryInstruction; document.getElementById('tryQuestion').textContent=ex.tryQuestion;
+ document.getElementById('originalTab').textContent=t().ui.originalTab; document.getElementById('shiftTab').textContent=t().ui.shiftTab;
+ showVersion(version,false);
+ const choices=document.getElementById('choices'); choices.innerHTML='';
+ ex.choices.forEach((choice,i)=>{const b=document.createElement('button'); b.className='choice'; b.innerHTML=`<b>${String.fromCharCode(65+i)}.</b> ${choice}`; b.onclick=()=>checkAnswer(i); choices.appendChild(b);});
+ const fb=document.getElementById('feedback'); fb.className='feedback'; fb.innerHTML='';
+}
+function showVersion(v,rerender=true){
+ version=v; document.getElementById('originalTab').classList.toggle('active',v==='original'); document.getElementById('shiftTab').classList.toggle('active',v==='shift');
+ const ex=t().examples[current]; document.getElementById('storyText').innerHTML = v==='original' ? ex.original : ex.shift;
+ document.getElementById('whyBox').innerHTML = v==='original'
+   ? '<b>Start here:</b> Read the original first. Then click <b>With Foreshadowing</b> to compare how the added clue changes your thinking.'
+   : '<b>Hint:</b> Compare the original with the foreshadowing version. Which added words feel like a clue, and what do they make you predict? Then answer <b>Try It</b>.';
+}
+function checkAnswer(i){
+ const ex=t().examples[current]; const btns=[...document.querySelectorAll('.choice')]; btns.forEach(b=>b.classList.remove('selected','correct','wrong'));
+ btns[i].classList.add('selected', i===ex.correct?'correct':'wrong');
+ const fb=document.getElementById('feedback'); fb.className='feedback show '+(i===ex.correct?'good':'try'); fb.innerHTML=i===ex.correct?`⭐ <b>${ex.good}</b>`:`💡 <b>${ex.bad}</b>`;
+ if(i===ex.correct){completed.add(current);renderProgress();}
+}
+function renderProgress(){
+ const p=document.getElementById('progress'); p.innerHTML='';
+ for(let i=0;i<t().examples.length;i++){const d=document.createElement('div'); d.className='dot '+(completed.has(i)?'done':i===current?'current':''); d.textContent=i+1; p.appendChild(d);}
+}
+function flipCard(e,i){e.stopPropagation();const card=document.querySelectorAll('.flip')[i];card.classList.toggle('flipped'); if(card.classList.contains('flipped')) startTimer();}
+function selectExample(e,i){e.stopPropagation();current=i;version='original';renderExample();renderProgress();document.getElementById('activityPanel').classList.add('open');document.getElementById('startPrompt').style.display='none';document.getElementById('activityPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+function nextExample(){current=(current+1)%t().examples.length;version='original';renderExample();renderProgress();}
+function prevExample(){current=(current-1+t().examples.length)%t().examples.length;version='original';renderExample();renderProgress();}
+function toggleLang(){lang=lang==='en'?'es':'en';version='original';renderUI();}
+function readSelection(){const s=window.getSelection().toString().trim(); if(!s){alert(lang==='en'?'Highlight/select text first.':'Selecciona texto primero.');return;} speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(s); u.lang=lang==='en'?'en-US':'es-US'; speechSynthesis.speak(u);}
+function stopAudio(){speechSynthesis.cancel();}
+function updateTimer(){const m=Math.floor(timer/60),s=timer%60;document.getElementById('timer').textContent=`${m}:${s<10?'0':''}${s}`}
+function setPauseButton(mode){
+ const btn=document.getElementById('pauseBtn');
+ if(!btn)return;
+ btn.textContent = mode==='resume' ? '▶️ '+t().ui.resumeBtn : '⏸️ '+t().ui.pauseBtn;
+}
+function startTimer(){
+ if(timerRun || timer<=0)return;
+ timerStarted=true;
+ setPauseButton('pause');
+ timerRun=setInterval(()=>{
+  if(timer>0){timer--;updateTimer()}
+  else{pauseTimer(false);document.getElementById('timer').textContent='Done';}
+ },1000)
+}
+function pauseTimer(showResume=true){
+ clearInterval(timerRun);
+ timerRun=null;
+ if(showResume && timerStarted && timer>0) setPauseButton('resume');
+}
+function toggleTimerPause(){
+ if(!timerStarted || timer<=0)return;
+ if(timerRun){pauseTimer(true)}
+ else{startTimer()}
+}
+function resetLab(){completed.clear();current=0;version='original';timer=180;timerStarted=false;pauseTimer(false);setPauseButton('pause');updateTimer();renderExample();renderProgress();document.getElementById('activityPanel').classList.remove('open');document.getElementById('startPrompt').style.display='block';document.querySelectorAll('.flip').forEach(c=>c.classList.remove('flipped'));}
+function finishLab(){document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+renderUI();updateTimer();
+</script>
+</body>
+</html>
